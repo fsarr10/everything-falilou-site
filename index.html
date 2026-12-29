@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#E8622C" />
+  <title>EveryThing Falilou — Skill tout-en-un pour coder, animer et designer</title>
+  <meta name="description" content="Téléchargez EveryThing Falilou : boîte à outils portable pour Web, UI/UX, GSAP, Three.js, anti-vibecode, Sécurité, TDD, créations prêtes à copier et veille TikTok." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Geist+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fff6ec;
+      --ink: #141414;
+      --brand: #e8622c;
+      --brand-dark: #c94d1a;
+      --sun: #ffc23d;
+      --peach: #ffe2cf;
+      --wa: #25d366;
+      --card-bg: #ffffff;
+      --text-secondary: #555049;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    main, section, article, .sub-card, .block-card { min-width: 0; max-width: 100%; }
+    h1, h2, h3, .font-display { font-family: "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -0.025em; }
+    .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 0.75rem 1rem; z-index: 1000; }
+    .skip-link:focus { left: 1rem; top: 1rem; border-radius: 12px; }
+
+    .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 1rem; }
+    @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+
+    /* Primitives exactes style X-Gen */
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      border: 2px solid var(--ink); border-radius: 9999px;
+      padding: 0.3rem 0.85rem; font-size: 0.8125rem; font-weight: 700;
+      line-height: 1.2; white-space: nowrap; background: #fff; color: var(--ink);
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+      border-radius: 9999px; padding: 0.85rem 1.5rem; font-weight: 700;
+      cursor: pointer; user-select: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.8, 0.64, 1), box-shadow 0.22s cubic-bezier(0.34, 1.8, 0.64, 1), background-color 0.15s;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .btn-sun { background: var(--sun); color: var(--ink); }
+    .btn-wa { background: var(--wa); color: var(--ink); }
+    .btn-white { background: #fff; color: var(--ink); }
+    .btn-brand { background: var(--brand); color: #fff; }
+    .btn-sm { padding: 0.55rem 1.05rem; font-size: 0.875rem; box-shadow: 3px 3px 0 var(--ink); }
+
+    .block-card {
+      border: 2.5px solid var(--ink); border-radius: 32px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .sub-card {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 22px;
+      box-shadow: 4px 4px 0 var(--ink); padding: 1.35rem;
+    }
+
+    /* Header */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 246, 236, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(20, 20, 20, 0.08);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.2rem; }
+    .brand-badge {
+      width: 36px; height: 36px; border-radius: 11px; background: var(--brand); color: #fff;
+      border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .nav-links { display: none; gap: 0.4rem; font-weight: 700; font-size: 0.92rem; }
+    .nav-links a { padding: 0.45rem 0.85rem; border-radius: 9999px; }
+    .nav-links a:hover { background: var(--peach); }
+    @media (min-width: 860px) { .nav-links { display: flex; } }
+
+    /* Hero */
+    .hero-box {
+      position: relative; margin-top: 1.25rem; background: var(--brand); color: #fff;
+      padding: 2rem 1.35rem 1.85rem;
+    }
+    @media (min-width: 640px) { .hero-box { padding: 3.5rem 3rem; } }
+    .spin-badge {
+      position: absolute; top: 12px; right: 12px; width: 80px; height: 80px;
+      border-radius: 9999px; background: var(--sun); border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; color: var(--ink);
+    }
+    @media (min-width: 640px) { .spin-badge { top: 24px; right: 24px; width: 128px; height: 128px; } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .animate-spin-slow { animation: spinSlow 18s linear infinite; }
+    .hero-box h1 {
+      font-size: clamp(2.4rem, 5.6vw, 4.4rem); font-weight: 800; line-height: 1.03;
+      margin: 1.25rem 0 0; max-width: 15ch;
+    }
+    .tilt-word {
+      display: inline-block; background: var(--sun); color: var(--ink);
+      padding: 0.1rem 0.7rem; border-radius: 14px; border: 2.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink); transform: rotate(-2deg); margin: 0.15rem 0;
+    }
+    .hero-lead { margin-top: 1.35rem; font-size: clamp(1rem, 1.8vw, 1.22rem); color: rgba(255,255,255,0.92); max-width: 54ch; }
+    .hero-actions { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    /* Grids & Sections */
+    main { padding-bottom: 3rem; display: grid; gap: 3.25rem; }
+    @media (min-width: 640px) { main { gap: 4rem; } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 760px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .sec-title { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; line-height: 1.05; margin: 0.75rem 0 0.5rem; }
+    .sec-sub { color: var(--text-secondary); max-width: 58ch; margin: 0 0 1.5rem; font-size: 1.02rem; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.35rem; }
+    .tab-btn {
+      border: 2px solid var(--ink); border-radius: 9999px; padding: 0.45rem 1rem;
+      font-weight: 700; font-size: 0.88rem; background: #fff; color: var(--ink); cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .tab-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+    .mod-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.9rem; }
+    .mod-path {
+      font-family: "Geist Mono", monospace; font-size: 0.76rem; background: var(--cream);
+      border: 1.5px solid var(--ink); padding: 0.45rem 0.65rem; border-radius: 10px; word-break: break-all;
+    }
+
+    /* Breakdown rows */
+    .row-line { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-bottom: 2px dashed rgba(20,20,20,0.16); font-weight: 600; }
+    .row-line:last-child { border-bottom: 0; }
+
+    /* Dark Install & WA Share */
+    .ink-section { background: var(--ink); color: #fff; padding: 1.65rem; box-shadow: 6px 6px 0 var(--brand); }
+    .wa-section { background: var(--wa); color: var(--ink); padding: 1.65rem; position: relative; overflow: hidden; }
+    @media (min-width: 640px) { .ink-section, .wa-section { padding: 2.5rem; } }
+
+    .round-stat {
+      position: absolute; top: 12px; right: 12px; width: 92px; height: 92px;
+      border-radius: 9999px; background: #fff; border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); transform: rotate(10deg);
+      display: grid; place-items: center; text-align: center; line-height: 1;
+    }
+    @media (min-width: 640px) { .round-stat { top: 24px; right: 32px; width: 145px; height: 145px; } }
+
+    pre.code-box {
+      margin: 0; background: #0d0d0d; color: var(--cream); border: 2px solid rgba(255,255,255,0.16);
+      padding: 1rem 1.15rem; border-radius: 16px; font-family: "Geist Mono", monospace; font-size: 0.83rem;
+      overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .prompt-card {
+      background: #1f1f1f; border: 2px solid rgba(255,255,255,0.18); border-radius: 18px;
+      padding: 1rem 1.15rem; margin-top: 1.25rem; display: grid; gap: 0.85rem;
+    }
+    .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .mod-path-btn {
+      width: 100%; text-align: left; cursor: pointer;
+      font-family: "Geist Mono", monospace; font-size: 0.76rem; background: var(--cream); color: var(--ink);
+      border: 1.5px solid var(--ink); padding: 0.45rem 0.65rem; border-radius: 10px;
+      word-break: break-all; transition: background-color 0.15s;
+    }
+    .mod-path-btn:hover { background: var(--peach); }
+    .faq-list { display: grid; gap: 0.75rem; }
+    details.faq-item {
+      background: #fff; border: 2.5px solid var(--ink); border-radius: 18px;
+      box-shadow: 4px 4px 0 var(--ink); padding: 1rem 1.25rem;
+    }
+    details.faq-item summary {
+      font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.08rem;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item p { margin: 0.75rem 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+    footer { border-top: 2.5px solid var(--ink); background: #fff; padding: 2rem 0; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu principal</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge">EF</span>
+        <span>EveryThing Falilou</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#concept">Le concept</a>
+        <a href="#prix">Contenu</a>
+        <a href="#installer">Installer</a>
+        <a href="#plans">Les modules</a>
+      </nav>
+      <a class="btn btn-sun btn-sm" href="/everything-falilou.zip" download>Télécharger (.zip)</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- HERO -->
+    <section class="block-card hero-box">
+      <div class="spin-badge">
+        <svg viewBox="0 0 100 100" class="animate-spin-slow" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+          <defs><path id="badge-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"></path></defs>
+          <text fill="#141414" style="font-size:9.8px;font-weight:800;letter-spacing:1.8px">
+            <textPath href="#badge-circle">PORTABLE • HORS-LIGNE • WCAG 2.2 •</textPath>
+          </text>
+        </svg>
+        <div style="text-align:center;line-height:1">
+          <span class="font-display" style="display:block;font-size:1.35rem;font-weight:800">1,4M</span>
+          <span style="display:block;font-size:0.7rem;font-weight:800">ZIP</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:1.25rem;padding-right:5rem">
+        <span class="chip">Zéro chemin perso • Prêt à copier</span>
+      </div>
+
+      <h1>Ton skill <span class="tilt-word">EveryThing Falilou</span> pour coder, animer et designer.</h1>
+      <p class="hero-lead">
+        J'ai cherché partout et collecté <strong>plus de 145 vidéos TikTok</strong> de skills, d'outils GitHub, de sites 3D Walk-In, d'interfaces mobiles, de Liquid Glass 2026 et de workflows IA pour tout réunir en <strong>un seul skill tout-en-un</strong> — prêt à copier, sans dépendance cachée.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-sun" href="#plans">Voir les modules →</a>
+        <a class="btn btn-wa" href="/everything-falilou.zip" download>Télécharger le .zip (1,4 Mo)</a>
+      </div>
+    </section>
+
+    <!-- CONCEPT -->
+    <section id="concept">
+      <span class="chip">Le concept</span>
+      <h2 class="sec-title">C'est quoi, EveryThing Falilou ?</h2>
+      <p class="sec-sub">En une phrase : tu copies un seul dossier dans ton projet ou ton poste, et ton agent IA dispose d'une boîte à outils complète, dédoublonnée et vérifiée.</p>
+      <div class="grid-2">
+        <article class="sub-card">
+          <h3>1. Un seul dossier = zéro dépendance cachée</h3>
+          <p style="color:var(--text-secondary)">Aucun `/home/...`, aucun binaire téléchargé au premier lancement. Tout vit dans `references/` et `licenses/`.</p>
+        </article>
+        <article class="sub-card">
+          <h3>2. Une seule source par sujet (`REGLES.md`)</h3>
+          <p style="color:var(--text-secondary)">Sécurité, WCAG 2.2 AA, `prefers-reduced-motion` et vérifications avant livraison sont centralisés sans contradiction.</p>
+        </article>
+        <article class="sub-card">
+          <h3>3. Scripts et données hors-ligne inclus</h3>
+          <p style="color:var(--text-secondary)">Moteur BM25 `ui-ux-pro-max`, `scroll-conductor.js`, scripts GSAP Python et `quality-gate.sh` prêts à exécuter.</p>
+        </article>
+        <article class="sub-card">
+          <h3>4. Maximum 3 fichiers ouverts à la fois</h3>
+          <p style="color:var(--text-secondary)">Un routage clair : 1 besoin = 1 guide principal, lu étape par étape sans noyer le contexte de l'agent.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTENU (style #prix) -->
+    <section id="prix">
+      <span class="chip">L'archive expliquée</span>
+      <h2 class="sec-title">Ce qu'il y a dans l'archive (1,4 Mo).</h2>
+      <div class="sub-card">
+        <div class="row-line"><span>Guides Web &amp; UI/UX (`references/web/`)</span><span class="mono">6 guides</span></div>
+        <div class="row-line"><span>Guides Animations, GSAP &amp; Scroll (`references/animation/`)</span><span class="mono">10 guides</span></div>
+        <div class="row-line"><span>Guides Code, TDD, Debug, Sécurité &amp; Git (`references/code/`)</span><span class="mono">13 guides</span></div>
+        <div class="row-line"><span>Modules complets avec scripts &amp; annexes (`references/modules/`)</span><span class="mono">10 modules</span></div>
+        <div class="row-line"><span>Packs experts dédoublonnés (`references/packs/`)</span><span class="mono">5 packs</span></div>
+        <div class="row-line"><span>Créations UI, Mobile, Data-Viz, 3D &amp; Showroom prêtes à copier (`references/creations/`)</span><span class="mono">7 guides</span></div>
+        <div class="row-line"><span>Veille TikTok structurée (`references/tiktok/`)</span><span class="mono">4 guides</span></div>
+        <div class="row-line"><span>Licences &amp; notices officielles (`licenses/`) + `PREREQUIS.md`</span><span class="mono">21 fichiers</span></div>
+      </div>
+    </section>
+
+    <!-- PARTAGE COMMUNAUTÉ (section verte #25D366) -->
+    <section class="block-card wa-section">
+      <div class="round-stat" aria-hidden="true">
+        <div>
+          <span class="font-display" style="display:block;font-size:2.2rem;font-weight:800">50+</span>
+          <span style="display:block;font-size:0.72rem;font-weight:800;text-transform:uppercase">guides & packs</span>
+        </div>
+      </div>
+      <span class="chip">Partage libre</span>
+      <h2 class="sec-title" style="max-width:16ch;padding-right:4.5rem">Mets le skill à disposition de ton équipe.</h2>
+      <p style="font-weight:600;max-width:48ch">Télécharge l'archive `everything-falilou.zip`, décompresse-la dans `.agents/skills/` et partage le lien de cette page.</p>
+      <div style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem">
+        <a class="btn btn-white" href="/everything-falilou.zip" download>Télécharger (.zip)</a>
+        <button id="copy-trigger" class="btn btn-sun" type="button">Copier le prompt d'activation</button>
+      </div>
+    </section>
+
+    <!-- INSTALLATION (section noire #141414 ombre orange) -->
+    <section id="installer" class="block-card ink-section">
+      <span class="chip">En 4 étapes</span>
+      <h2 class="sec-title">Installer sur un nouvel ordinateur.</h2>
+      <div class="grid-2" style="margin:1.25rem 0">
+        <div class="sub-card" style="color:var(--ink)"><strong>1. Télécharge</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Récupère `everything-falilou.zip` (1,4 Mo).</p></div>
+        <div class="sub-card" style="color:var(--ink)"><strong>2. Décompresse</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Place le dossier dans `.agents/skills/` ou `.claude/skills/`.</p></div>
+        <div class="sub-card" style="color:var(--ink)"><strong>3. Active</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Écris « EveryThing Falilou » dans ton prompt.</p></div>
+        <div class="sub-card" style="color:var(--ink)"><strong>4. Vérifie</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Exécute `quality-gate.sh` avant de livrer.</p></div>
+      </div>
+      <pre class="code-box">unzip everything-falilou.zip -d ~/.agents/skills/
+python3 ~/.agents/skills/everything-falilou/references/modules/ui-ux-pro-max/scripts/search.py "saas landing" --design-system -p "MonApp"</pre>
+
+      <div class="prompt-card">
+        <div class="prompt-head">
+          <span class="chip" style="background:var(--sun)">Prompt d'activation prêt à copier</span>
+          <button id="copy-prompt-btn" class="btn btn-sun btn-sm" type="button">Copier le prompt</button>
+        </div>
+        <pre id="activation-prompt" class="code-box">Active le skill EveryThing Falilou (lis references/REGLES.md en priorité).
+Besoin : [décris ton site, app, animation ou audit ici].
+Ouvre au maximum 3 guides/modules utiles étape par étape, applique WCAG 2.2 AA et les règles de sécurité, puis vérifie le résultat avant de livrer.</pre>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <span class="chip">Questions fréquentes</span>
+      <h2 class="sec-title">Questions utiles</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Avec quels assistants IA fonctionne EveryThing Falilou ? <span>+</span></summary>
+          <p>Il fonctionne avec Claude Code, Antigravity, Codex, Cursor et tout agent compatible avec le format standard `SKILL.md` dans `.agents/skills/` ou `.claude/skills/`.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Faut-il installer des dépendances ou une API payante ? <span>+</span></summary>
+          <p>Non. Tous les guides Markdown sont utilisables immédiatement sans installation. Seuls les scripts annexes (`search.py`, `quality-gate.sh`) utilisent Python 3 ou Bash standards (voir `PREREQUIS.md`).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Pourquoi limiter à 3 fichiers ouverts à la fois ? <span>+</span></summary>
+          <p>Pour garder le contexte de l'agent IA rapide, précis et économique : chaque besoin pointe vers un seul guide principal, et les parcours longs s'ouvrent étape par étape.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- PLANS / MODULES (tout en bas) -->
+    <section id="plans">
+      <span class="chip">Les modules &amp; packs</span>
+      <h2 class="sec-title">Choisis ton module</h2>
+      <p class="sec-sub">Filtre par domaine et ouvre uniquement le guide utile pour ta tâche.</p>
+      <div class="tabs" role="group" aria-label="Filtrer les modules">
+        <button class="tab-btn" type="button" data-filter="all" aria-pressed="true">Tout (19)</button>
+        <button class="tab-btn" type="button" data-filter="web" aria-pressed="false">Web &amp; UI/UX</button>
+        <button class="tab-btn" type="button" data-filter="motion" aria-pressed="false">Motion &amp; 3D</button>
+        <button class="tab-btn" type="button" data-filter="code" aria-pressed="false">Code &amp; Sécurité</button>
+        <button class="tab-btn" type="button" data-filter="ia" aria-pressed="false">IA &amp; TikTok</button>
+      </div>
+      <div id="modules-grid" class="grid-3"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem">
+      <span>EveryThing Falilou — Skill portable &amp; open-source.</span>
+      <a href="/everything-falilou.zip" download style="text-decoration:underline">Télécharger everything-falilou.zip</a>
+    </div>
+  </footer>
+
+  <script>
+    const MODULES = [
+      { cat: 'web', title: 'ui-ux-pro-max', desc: 'Moteur BM25 hors-ligne + CSV styles, couleurs, typo et stacks.', path: 'references/modules/ui-ux-pro-max/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'hallmark', desc: 'Direction artistique, anatomie de page, flux et gates visuels.', path: 'references/modules/hallmark/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'anti-vibecode', desc: '43 signes pour traquer et corriger le rendu « vibecodé » + scanner.', path: 'references/modules/anti-vibecode/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'impeccable', desc: 'Direction artistique et finition UI sans binaire externe.', path: 'references/modules/impeccable/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'Apple Design, Emil & Figma', desc: 'Règles Apple HIG, micro-interactions Emil & audit Figma.', path: 'references/packs/design-ui-ux-et-apple.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'Boutique Luxe Showroom 360°', desc: 'Pattern maison de luxe (rideaux velours, galerie spots, 360° glissable, configurateur live & sac).', path: 'references/creations/boutique-luxe-showroom/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'SaaS, Data-Viz & Conversion Pro', desc: 'Dashboards Recharts/Tremor/ECharts, onboarding Linear/Vercel & checkout haute confiance Stripe.', path: 'references/creations/saas-dataviz-et-conversion/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'Mobile UI, Nav, Liquid Glass & AI UI', desc: 'Tab Bar, Bottom Sheet, Dynamic Island, Liquid Glass 2026, ⌘K, Spatial VisionOS & Vercel AI UI.', path: 'references/creations/mobile-et-nav/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'motion', title: 'Walk-In 3D + 7 Sites Open-Source', desc: 'Visite 3D navigable (WASD / 3D / Plan / mini-plan) + 7 sites MIT prêts à cloner (Motionsites-AI).', path: 'references/creations/walk-in-3d/guide.md', tag: 'Motion & 3D' },
+      { cat: 'motion', title: 'video-motion-ads', desc: 'Structure pub, template Remotion (React → MP4) & script FFmpeg (9:16, sous-titres, ducking).', path: 'references/modules/video-motion-ads/guide.md', tag: 'Motion & 3D' },
+      { cat: 'motion', title: 'threejs-scroll-worlds', desc: 'Mondes WebGL pilotés par le scroll + scroll-conductor.js.', path: 'references/modules/threejs-scroll-worlds/guide.md', tag: 'Motion & 3D' },
+      { cat: 'motion', title: 'gsap-toolbox', desc: 'Scripts Python GSAP + api_reference, easing_guide & patterns.', path: 'references/modules/gsap-toolbox/guide.md', tag: 'Motion & 3D' },
+      { cat: 'motion', title: 'threejs-scene', desc: 'Template starter Three.js + guides géométrie et éclairage.', path: 'references/modules/threejs-scene/guide.md', tag: 'Motion & 3D' },
+      { cat: 'code', title: 'Sécurité & Audit OWASP', desc: 'Threat model STRIDE, pentest, audit tests & vulnérabilités.', path: 'references/packs/securite-et-audit.md', tag: 'Code & Sécurité' },
+      { cat: 'code', title: 'Architecture & Backend', desc: 'System design, SQL, migrations, backend TypeScript & mobile.', path: 'references/packs/architecture-et-backend.md', tag: 'Code & Sécurité' },
+      { cat: 'code', title: 'quality-gate.sh', desc: 'Porte qualité automatisée (lint, typecheck, test, build, audit).', path: 'references/modules/quality-gate/guide.md', tag: 'Code & Sécurité' },
+      { cat: 'ia', title: 'ecc-workflow', desc: 'Synthèse méthodologique Everything Claude Code (plan, TDD, vérif).', path: 'references/modules/ecc-workflow/guide.md', tag: 'IA & TikTok' },
+      { cat: 'ia', title: 'IA, Agents, RAG & MCP', desc: 'Specs d’agents, guardrails LLM, évaluation & serveurs MCP.', path: 'references/packs/ia-agents-et-prompts.md', tag: 'IA & TikTok' },
+      { cat: 'ia', title: 'Veille TikTok de Falilou', desc: '4 guides structurés + sites (21st.dev, 60fps.design, Mobbin).', path: 'references/tiktok/', tag: 'IA & TikTok' }
+    ];
+
+    const grid = document.getElementById('modules-grid');
+    function renderModules(filter) {
+      const items = filter === 'all' ? MODULES : MODULES.filter((m) => m.cat === filter);
+      grid.innerHTML = items.map((m) => `
+        <article class="sub-card mod-card">
+          <div>
+            <span class="chip" style="background:var(--peach)">${m.tag}</span>
+            <h3 style="margin:0.7rem 0 0.35rem;font-size:1.25rem">${m.title}</h3>
+            <p style="margin:0;color:var(--text-secondary);font-size:0.94rem">${m.desc}</p>
+          </div>
+          <button class="mod-path-btn" type="button" data-copy="${m.path}" title="Cliquer pour copier le chemin">${m.path}</button>
+        </article>
+      `).join('');
+      grid.querySelectorAll('.mod-path-btn').forEach((btn) => {
+        btn.addEventListener('click', () => copyText(btn.dataset.copy, btn, btn.dataset.copy));
+      });
+    }
+
+    async function copyText(text, btn, resetLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      btn.textContent = 'Copié !';
+      setTimeout(() => { btn.textContent = resetLabel; }, 1600);
+    }
+
+    renderModules('all');
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        btn.setAttribute('aria-pressed', 'true');
+        renderModules(btn.dataset.filter);
+      });
+    });
+
+    const promptText = document.getElementById('activation-prompt').textContent.trim();
+    document.getElementById('copy-trigger').addEventListener('click', (e) => {
+      copyText(promptText, e.currentTarget, "Copier le prompt d'activation");
+    });
+    document.getElementById('copy-prompt-btn').addEventListener('click', (e) => {
+      copyText(promptText, e.currentTarget, 'Copier le prompt');
+    });
+  </script>
+</body>
+</html>
