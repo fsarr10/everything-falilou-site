@@ -242,7 +242,7 @@
 
       <div class="hero-actions">
         <a class="btn btn-sun" href="#plans">Voir les modules →</a>
-        <a class="btn btn-wa" href="/everything-falilou.zip" download>Télécharger le .zip (1,4 Mo)</a>
+        <a class="btn btn-wa" href="/everything-falilou.zip" download>Télécharger le .zip (4,3 Mo)</a>
       </div>
     </section>
 
@@ -279,7 +279,7 @@
         <div class="row-line"><span>Guides Web &amp; UI/UX (`references/web/`)</span><span class="mono">6 guides</span></div>
         <div class="row-line"><span>Guides Animations, GSAP &amp; Scroll (`references/animation/`)</span><span class="mono">10 guides</span></div>
         <div class="row-line"><span>Guides Code, TDD, Debug, Sécurité &amp; Git (`references/code/`)</span><span class="mono">13 guides</span></div>
-        <div class="row-line"><span>Modules complets avec scripts &amp; annexes (`references/modules/`)</span><span class="mono">10 modules</span></div>
+        <div class="row-line"><span>Modules complets avec scripts &amp; annexes (`references/modules/`)</span><span class="mono">19 modules</span></div>
         <div class="row-line"><span>Packs experts dédoublonnés (`references/packs/`)</span><span class="mono">5 packs</span></div>
         <div class="row-line"><span>Créations UI, Mobile, Data-Viz, 3D &amp; Showroom prêtes à copier (`references/creations/`)</span><span class="mono">7 guides</span></div>
         <div class="row-line"><span>Veille TikTok structurée (`references/tiktok/`)</span><span class="mono">4 guides</span></div>
@@ -309,7 +309,7 @@
       <span class="chip">En 4 étapes</span>
       <h2 class="sec-title">Installer sur un nouvel ordinateur.</h2>
       <div class="grid-2" style="margin:1.25rem 0">
-        <div class="sub-card" style="color:var(--ink)"><strong>1. Télécharge</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Récupère `everything-falilou.zip` (1,4 Mo).</p></div>
+        <div class="sub-card" style="color:var(--ink)"><strong>1. Télécharge</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Récupère `everything-falilou.zip` (4,3 Mo).</p></div>
         <div class="sub-card" style="color:var(--ink)"><strong>2. Décompresse</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Place le dossier dans `.agents/skills/` ou `.claude/skills/`.</p></div>
         <div class="sub-card" style="color:var(--ink)"><strong>3. Active</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Écris « EveryThing Falilou » dans ton prompt.</p></div>
         <div class="sub-card" style="color:var(--ink)"><strong>4. Vérifie</strong><p style="margin:0.25rem 0 0;color:var(--text-secondary)">Exécute `quality-gate.sh` avant de livrer.</p></div>
@@ -373,6 +373,11 @@ Ouvre au maximum 3 guides/modules utiles étape par étape, applique WCAG 2.2 AA
 
   <script>
     const MODULES = [
+      { cat: 'web', title: 'awwwards', desc: 'Pack Awwwards Studio (Builder + Jury MIT & Direction artistique /awwwards, 24 guides & 11 scripts audit).', path: 'references/modules/awwwards/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'motionsites-web-builder', desc: '39 designs studio, Cinematic Scroll, Walk-In 3D, 76 vidéos de fond & 55+ recettes techniques.', path: 'references/modules/motionsites-web-builder/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'antialgorithm', desc: 'Anti-cliché créatif MIT : rejette la 1re idée moyenne pour logos, affiches, noms et UI.', path: 'references/modules/antialgorithm/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'design-classics-9-frameworks', desc: 'Refactoring UI, On Web Typography, Don’t Make Me Think, Don Norman, Microinteractions, Lean UX & Steve Jobs Review.', path: 'references/modules/design-classics-9-frameworks/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'web', title: 'humanizer & marketing-seo-growth', desc: 'Suppression des 24 tics IA (Wikipédia MIT) + SEO Audit, AI SEO (GEO), Copywriting, Content & Pricing.', path: 'references/modules/marketing-seo-growth/guide.md', tag: 'Web & UI/UX' },
       { cat: 'web', title: 'ui-ux-pro-max', desc: 'Moteur BM25 hors-ligne + CSV styles, couleurs, typo et stacks.', path: 'references/modules/ui-ux-pro-max/guide.md', tag: 'Web & UI/UX' },
       { cat: 'web', title: 'hallmark', desc: 'Direction artistique, anatomie de page, flux et gates visuels.', path: 'references/modules/hallmark/guide.md', tag: 'Web & UI/UX' },
       { cat: 'web', title: 'anti-vibecode', desc: '43 signes pour traquer et corriger le rendu « vibecodé » + scanner.', path: 'references/modules/anti-vibecode/guide.md', tag: 'Web & UI/UX' },
@@ -381,6 +386,8 @@ Ouvre au maximum 3 guides/modules utiles étape par étape, applique WCAG 2.2 AA
       { cat: 'web', title: 'Boutique Luxe Showroom 360°', desc: 'Pattern maison de luxe (rideaux velours, galerie spots, 360° glissable, configurateur live & sac).', path: 'references/creations/boutique-luxe-showroom/guide.md', tag: 'Web & UI/UX' },
       { cat: 'web', title: 'SaaS, Data-Viz & Conversion Pro', desc: 'Dashboards Recharts/Tremor/ECharts, onboarding Linear/Vercel & checkout haute confiance Stripe.', path: 'references/creations/saas-dataviz-et-conversion/guide.md', tag: 'Web & UI/UX' },
       { cat: 'web', title: 'Mobile UI, Nav, Liquid Glass & AI UI', desc: 'Tab Bar, Bottom Sheet, Dynamic Island, Liquid Glass 2026, ⌘K, Spatial VisionOS & Vercel AI UI.', path: 'references/creations/mobile-et-nav/guide.md', tag: 'Web & UI/UX' },
+      { cat: 'motion', title: 'visualize-3d', desc: 'Coupes 3D interactives (MIT), Shorts Studio (Remotion + Three.js), Sprite Stacking & Scrolltide.', path: 'references/modules/visualize-3d/guide.md', tag: 'Motion & 3D' },
+      { cat: 'motion', title: '20 Styles Motion & 10 Principes UX', desc: 'Répertoire des 20 styles d’animation + 10 lois Motion/UX (Squash, Anticipation, Slow in/out, Doherty < 400ms, Peak-End).', path: 'references/animation/cinematic-gsap-lenis-et-scroll/guide.md', tag: 'Motion & 3D' },
       { cat: 'motion', title: 'Walk-In 3D + 7 Sites Open-Source', desc: 'Visite 3D navigable (WASD / 3D / Plan / mini-plan) + 7 sites MIT prêts à cloner (Motionsites-AI).', path: 'references/creations/walk-in-3d/guide.md', tag: 'Motion & 3D' },
       { cat: 'motion', title: 'video-motion-ads', desc: 'Structure pub, template Remotion (React → MP4) & script FFmpeg (9:16, sous-titres, ducking).', path: 'references/modules/video-motion-ads/guide.md', tag: 'Motion & 3D' },
       { cat: 'motion', title: 'threejs-scroll-worlds', desc: 'Mondes WebGL pilotés par le scroll + scroll-conductor.js.', path: 'references/modules/threejs-scroll-worlds/guide.md', tag: 'Motion & 3D' },
@@ -389,6 +396,8 @@ Ouvre au maximum 3 guides/modules utiles étape par étape, applique WCAG 2.2 AA
       { cat: 'code', title: 'Sécurité & Audit OWASP', desc: 'Threat model STRIDE, pentest, audit tests & vulnérabilités.', path: 'references/packs/securite-et-audit.md', tag: 'Code & Sécurité' },
       { cat: 'code', title: 'Architecture & Backend', desc: 'System design, SQL, migrations, backend TypeScript & mobile.', path: 'references/packs/architecture-et-backend.md', tag: 'Code & Sécurité' },
       { cat: 'code', title: 'quality-gate.sh', desc: 'Porte qualité automatisée (lint, typecheck, test, build, audit).', path: 'references/modules/quality-gate/guide.md', tag: 'Code & Sécurité' },
+      { cat: 'code', title: 'blood-lang', desc: 'Langage Blood (v0.0.26, MIT) : services needs/provide, property testing & référence officielle.', path: 'references/modules/blood-lang/guide.md', tag: 'Code & Sécurité' },
+      { cat: 'ia', title: 'agent-browser', desc: 'Automatisation & vérification navigateur pour agents IA (Apache-2.0).', path: 'references/modules/agent-browser/guide.md', tag: 'IA & TikTok' },
       { cat: 'ia', title: 'ecc-workflow', desc: 'Synthèse méthodologique Everything Claude Code (plan, TDD, vérif).', path: 'references/modules/ecc-workflow/guide.md', tag: 'IA & TikTok' },
       { cat: 'ia', title: 'IA, Agents, RAG & MCP', desc: 'Specs d’agents, guardrails LLM, évaluation & serveurs MCP.', path: 'references/packs/ia-agents-et-prompts.md', tag: 'IA & TikTok' },
       { cat: 'ia', title: 'Veille TikTok de Falilou', desc: '4 guides structurés + sites (21st.dev, 60fps.design, Mobbin).', path: 'references/tiktok/', tag: 'IA & TikTok' }
